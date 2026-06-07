@@ -233,10 +233,10 @@ export default function StaffInputForm() {
         {/* メモ */}
         <div>
           <label className="block text-sm font-semibold text-gray-700 mb-1">
-            メモ（任意）
+            メモ
           </label>
-          <textarea name="memo" value={form.memo} onChange={handleChange} rows={5}
-            placeholder={`代行元のコーチ名前\n\n本数変更があった場合の理由\n\nその他、特記事項があれば記入してください`}
+          <textarea name="memo" value={form.memo} onChange={handleChange} rows={6}
+            placeholder={`特記事項がある場合に記入してください。\n\n例）\n・〇〇コーチの代行です。\n・スタッフ不足の為、本来□本から△本に変更しました。\n・遅刻の為、MTなし`}
             className="w-full border border-gray-300 rounded-xl px-4 py-3 text-base bg-white focus:outline-none focus:ring-2 focus:ring-blue-400 resize-none" />
         </div>
 
