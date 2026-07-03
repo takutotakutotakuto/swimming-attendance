@@ -19,13 +19,14 @@ export async function PUT(
   { params }: { params: { id: string } }
 ) {
   const body = await request.json();
-  const { work_date, facility_name, lesson_type,
+  const { staff_name, work_date, facility_name, lesson_type,
           slots_60, slots_60_sub, slots_90, slots_special,
           slots_mt, slots_mt_sub, memo } = body;
 
   const { data, error } = await supabase
     .from("attendance_records")
     .update({
+      ...(staff_name ? { staff_name } : {}),
       work_date, facility_name, lesson_type,
       slots_60:      slots_60      ?? 0,
       slots_60_sub:  slots_60_sub  ?? 0,

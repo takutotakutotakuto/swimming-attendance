@@ -19,7 +19,12 @@ function formatDateJa(dateStr: string): string {
 }
 
 function getTodayDate(): string {
-  return new Date().toISOString().split("T")[0];
+  // 日本時間ベースで今日の日付を取得（toISOStringはUTCのため朝9時前にズレる）
+  const now = new Date();
+  const y = now.getFullYear();
+  const m = String(now.getMonth() + 1).padStart(2, "0");
+  const d = String(now.getDate()).padStart(2, "0");
+  return `${y}-${m}-${d}`;
 }
 
 // カスタム日付入力（今のデザインをそのまま維持）

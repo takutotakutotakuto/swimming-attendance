@@ -496,6 +496,14 @@ export default function AdminPage() {
             )}
 
             <div className="space-y-4">
+              {/* スタッフ名 */}
+              <div>
+                <label className="block text-sm font-semibold text-gray-700 mb-1">スタッフ名</label>
+                <select name="staff_name" value={editForm.staff_name} onChange={handleEditChange}
+                  className="w-full border border-gray-300 rounded-xl px-4 py-3 text-base bg-white focus:outline-none focus:ring-2 focus:ring-blue-400">
+                  {STAFF_NAMES.map((n) => <option key={n} value={n}>{n}</option>)}
+                </select>
+              </div>
               {/* 日付 */}
               <div>
                 <label className="block text-sm font-semibold text-gray-700 mb-1">日付</label>
