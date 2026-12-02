@@ -13,6 +13,7 @@ export const STAFF_NAMES: string[] = [
   "三浦",
   "多田",
   "森泉",
+  "千葉",
 ];
 
 // 施設名リスト
